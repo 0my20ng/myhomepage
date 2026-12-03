@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인터넷활용 실습 템플릿</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #menu_box {
+      border: 1px solid black;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+
+    .menu-item {
+      margin-bottom: 8px;
+    }
+
+    #addr_msg {
+      color: red;
+      font-size: 0.9em;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>오진영</h1>
+    <p class="subtitle">광운대 소프트웨어학부 26학번</p>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main class="container">
+    <section>
+      <h2>피자 주문서</h2>
+      <hr>
+
+      <form action="#" onsubmit="return validate(event)" onreset="resetForm()">
+
+        <div id="menu_box">
+          <h4>[메뉴 선택]</h4>
+
+          <div class="menu-item">
+            <label>
+              <input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자 (15,000원)
+            </label>
+            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
+              onblur="fixQty(this)"> 개
+          </div>
+          <div class="menu-item">
+            <label>
+              <input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자 (12,000원)
+            </label>
+            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
+              onblur="fixQty(this)"> 개
+          </div>
+          <div class="menu-item">
+            <label>
+              <input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가 (2,000원)
+            </label>
+            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
+              onblur="fixQty(this)"> 개
+          </div>
+          <div class="menu-item">
+            <label>
+              <input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L (1,500원)
+            </label>
+            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
+              onblur="fixQty(this)"> 개
+          </div>
+        </div>
+
+        배달 주소:
+        <input type="text" id="addr" size="50" onblur="checkAddress()" oninput="checkAddress()" placeholder="주소를 입력하세요">
+        <span id="addr_msg"></span>
+        <br><br>
+
+        주문 합계: <input type="text" id="total" value="0" readonly> 원
+        <br><br>
+
+        <input type="submit" value="주문하기">
+        <input type="reset" value="초기화">
+      </form>
+
+      <script>
+        function recalc() {
+          var total = 0;
+          var checks = document.getElementsByClassName("menu-check");
+          var qtys = document.getElementsByClassName("menu-qty");
+
+          for (var i = 0; i < checks.length; i++) {
+            if (checks[i].checked) {
+              var price = parseInt(checks[i].value, 10);
+              var quantity = parseInt(qtys[i].value, 10);
+
+              if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+              }
+              total += price * quantity;
+            }
+          }
+          document.getElementById("total").value = total.toLocaleString();
+          return total;
+        }
+
+        function fixQty(input) {
+          var val = parseInt(input.value, 10);
+          if (isNaN(val) || val < 1) {
+            input.value = 1;
+          }
+          recalc();
+        }
+
+        function checkAddress() {
+          var addr = document.getElementById("addr");
+          var msg = document.getElementById("addr_msg");
+
+          if (addr.value.trim() === "") {
+            msg.textContent = "배달 받으실 주소를 반드시 입력해주세요!";
+          } else {
+            msg.textContent = "";
+          }
+        }
+
+        function validate(e) {
+          e.preventDefault();
+
+          var total = recalc();
+          var addr = document.getElementById("addr");
+
+          if (total === 0) {
+            alert("상품을 적어도 하나는 선택해야 주문 가능합니다.");
+            return false;
+          }
+
+          if (addr.value.trim() === "") {
+            alert("배달 받으실 주소를 반드시 입력해주세요!");
+            document.getElementById("addr_msg").textContent = "배달 받으실 주소를 반드시 입력해주세요!";
+            addr.focus();
+            return false;
+          }
+
+          alert("주문이 완료되었습니다!\n배달 주소: " + addr.value.trim() + "\n총 결제금액: " + total.toLocaleString() + "원");
+          return false;
+        }
+
+        function resetForm() {
+          setTimeout(function () {
+            recalc();
+            document.getElementById("addr_msg").textContent = "";
+          }, 0);
+        }
+      </script>
+    </section>
+  </main>
+  <footer>
+    <small>&copy; <span id="year"></span> 이름: 오진영</small>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
