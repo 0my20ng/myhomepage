@@ -7,21 +7,210 @@
   <title>인터넷활용 실습 템플릿</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(138, 22, 1, 0.22), rgba(243, 207, 69, 0.45), transparent);
+      margin: 1rem 0 1.5rem;
+    }
+
     #menu_box {
-      border: 1px solid black;
-      padding: 15px;
-      margin-bottom: 15px;
-      border-radius: 5px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(138, 22, 1, 0.05) 0%, rgba(255, 255, 255, 0.48) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-right: 1px solid rgba(138, 22, 1, 0.16);
+      border-bottom: 1px solid rgba(138, 22, 1, 0.2);
+      border-radius: 18px;
+      box-shadow:
+        0 10px 24px rgba(138, 22, 1, 0.06),
+        inset 0 1px 2px #FFFFFF;
+    }
+
+    #menu_box h4 {
+      margin: 0 0 1rem;
+      color: var(--primary);
+      font-size: 1.05rem;
     }
 
     .menu-item {
-      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 0.65rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.4) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-right: 1px solid rgba(138, 22, 1, 0.14);
+      border-bottom: 1px solid rgba(138, 22, 1, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      box-shadow:
+        0 4px 12px rgba(138, 22, 1, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      transition: all 0.2s ease;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-item:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 248, 225, 0.55) 100%);
+      border-left-color: var(--accent-yellow);
+    }
+
+    .menu-item label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .menu-check {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    .menu-qty {
+      width: 68px;
+      padding: 0.4rem 0.55rem;
+      text-align: center;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
     }
 
     #addr_msg {
-      color: red;
-      font-size: 0.9em;
-      margin-left: 8px;
+      display: block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 248, 225, 0.45) 100%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-left: 4px solid var(--accent-blue);
+      border-right: 1px solid rgba(16, 6, 159, 0.16);
+      border-bottom: 1px solid rgba(16, 6, 159, 0.18);
+      border-radius: 14px;
+    }
+
+    .total-box .field-label {
+      margin-bottom: 0;
+      color: var(--accent-blue);
+    }
+
+    .total-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    #total {
+      width: 165px;
+      padding: 0.55rem 0.85rem;
+      text-align: right;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 2.5px solid var(--accent-yellow);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+      width: auto;
+      min-width: 120px;
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    input[type="submit"] {
+      background: var(--glass-red-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-left: 1px solid rgba(255, 255, 255, 0.35);
+      border-right: 1px solid rgba(138, 22, 1, 0.4);
+      border-bottom: 3px solid var(--accent-yellow);
+      box-shadow:
+        0 8px 20px rgba(138, 22, 1, 0.28),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    input[type="submit"]:hover {
+      background: linear-gradient(135deg, rgba(163, 27, 2, 0.9), rgba(138, 22, 1, 0.75));
+      box-shadow:
+        0 12px 28px rgba(138, 22, 1, 0.38),
+        inset 0 1px 3px rgba(255, 255, 255, 0.65);
+      transform: translateY(-2px);
+    }
+
+    input[type="reset"] {
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--primary);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-right: 1px solid rgba(138, 22, 1, 0.2);
+      border-bottom: 1.5px solid rgba(138, 22, 1, 0.25);
+    }
+
+    input[type="reset"]:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -51,42 +240,53 @@
             <label>
               <input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자 (15,000원)
             </label>
-            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
-              onblur="fixQty(this)"> 개
+            <span class="qty-box">
+              <input type="number" class="menu-qty" value="1" min="1" oninput="recalc()" onblur="fixQty(this)"> 개
+            </span>
           </div>
           <div class="menu-item">
             <label>
               <input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자 (12,000원)
             </label>
-            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
-              onblur="fixQty(this)"> 개
+            <span class="qty-box">
+              <input type="number" class="menu-qty" value="1" min="1" oninput="recalc()" onblur="fixQty(this)"> 개
+            </span>
           </div>
           <div class="menu-item">
             <label>
               <input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가 (2,000원)
             </label>
-            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
-              onblur="fixQty(this)"> 개
+            <span class="qty-box">
+              <input type="number" class="menu-qty" value="1" min="1" oninput="recalc()" onblur="fixQty(this)"> 개
+            </span>
           </div>
           <div class="menu-item">
             <label>
               <input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L (1,500원)
             </label>
-            <input type="number" class="menu-qty" value="1" min="1" style="width: 45px;" oninput="recalc()"
-              onblur="fixQty(this)"> 개
+            <span class="qty-box">
+              <input type="number" class="menu-qty" value="1" min="1" oninput="recalc()" onblur="fixQty(this)"> 개
+            </span>
           </div>
         </div>
 
-        배달 주소:
-        <input type="text" id="addr" size="50" onblur="checkAddress()" oninput="checkAddress()" placeholder="주소를 입력하세요">
-        <span id="addr_msg"></span>
-        <br><br>
+        <div class="form-group">
+          <label class="field-label" for="addr">배달 주소</label>
+          <input type="text" id="addr" size="50" onblur="checkAddress()" oninput="checkAddress()" placeholder="주소를 입력하세요">
+          <span id="addr_msg"></span>
+        </div>
 
-        주문 합계: <input type="text" id="total" value="0" readonly> 원
-        <br><br>
+        <div class="total-box">
+          <span class="field-label">주문 합계</span>
+          <span class="total-input-wrap">
+            <input type="text" id="total" value="0" readonly> 원
+          </span>
+        </div>
 
-        <input type="submit" value="주문하기">
-        <input type="reset" value="초기화">
+        <div class="form-actions">
+          <input type="submit" value="주문하기">
+          <input type="reset" value="초기화">
+        </div>
       </form>
 
       <script>
